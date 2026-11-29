@@ -1,0 +1,50 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# Graphs whose multiset dimension equals their order, on 12, 13 and 14 vertices
+
+J. Allikvere, *The Multiset Dimension of Graphs: Extremal Values and King Grids*, arXiv:2607.28813.
+For a set `W` of vertices (landmarks), the multiset representation of a vertex `v` is the multiset
+of distances from `v` to the vertices of `W`; `W` is *m-resolving* if distinct vertices have
+distinct representations, and the multiset dimension `mdim G` is the least size of an
+m-resolving set (`⊤` if there is none). The paper shows by an exhaustive search that the connected
+graphs with `mdim G = n(G)` on at most 11 vertices are exactly eight graphs on 11 vertices, notes
+that none is known on 12 or more vertices, and asks (Problem `prob:all-n`) whether such graphs
+exist for infinitely many `n`, or for every `n ≥ 11`.
+
+Here are connected graphs with `mdim G = n(G)` on 12, 13 and 14 vertices.
+-/
+
+namespace MultisetDim
+
+variable {V : Type*} [Fintype V]
+
+/-- The multiset of distances from `v` to the vertices of `W`. -/
+noncomputable def mrep (G : SimpleGraph V) (W : Finset V) (v : V) : Multiset ℕ :=
+  W.val.map (fun w => G.dist v w)
+
+/-- `W` is m-resolving: distinct vertices have distinct multiset representations. -/
+def IsMResolving (G : SimpleGraph V) (W : Finset V) : Prop :=
+  Function.Injective (mrep G W)
+
+/-- The multiset dimension: the least size of an m-resolving set, or `⊤` if there is none. -/
+noncomputable def mdim (G : SimpleGraph V) : ℕ∞ :=
+  ⨅ (W : Finset V) (_ : IsMResolving G W), (W.card : ℕ∞)
+
+/-- A connected graph on 12 vertices whose multiset dimension is 12. -/
+theorem exists_mdim_eq_card_12 : ∃ G : SimpleGraph (Fin 12), G.Connected ∧ mdim G = 12 := by
+  sorry
+
+/-- A connected graph on 13 vertices whose multiset dimension is 13. -/
+theorem exists_mdim_eq_card_13 : ∃ G : SimpleGraph (Fin 13), G.Connected ∧ mdim G = 13 := by
+  sorry
+
+/-- A connected graph on 14 vertices whose multiset dimension is 14. -/
+theorem exists_mdim_eq_card_14 : ∃ G : SimpleGraph (Fin 14), G.Connected ∧ mdim G = 14 := by
+  sorry
+
+end MultisetDim

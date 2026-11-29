@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Graphs whose multiset dimension equals their order, on 12, 13 and 14 vertices"
+  description: >-
+    The multiset dimension mdim(G) of a connected graph is the least size of a set W of vertices
+    such that distinct vertices have distinct multisets of distances to W. Allikvere
+    (arXiv:2607.28813) finds by exhaustive search that the connected graphs with mdim(G) = n(G) on
+    at most 11 vertices are exactly eight graphs on 11 vertices, notes that none is known on 12 or
+    more vertices, and asks whether such graphs exist for infinitely many n, or for every n ≥ 11.
+    We give explicit connected graphs with mdim(G) = n(G) on 12, 13 and 14 vertices, certified in
+    Lean by an explicit distance table and a kernel check of every proper subset.
+  authors:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Alexander Wilms"
+      github: "8xp4jtb47i5h"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05C35", "05C85"]
+
+sources:
+  - title: "Connected graphs of multiset dimension n on n = 12, 13, 14 vertices"
+    authors:
+      - "Alexander Wilms"
+    type: "original-proof"
+    location: "README.md of this repository (the graphs and the proof outline)"
+    relationship: "other"
+    note: >-
+      The graphs were found for this formalization, by simulated annealing over graphs, and
+      re-checked by an independent script. We know of no earlier presentation of them.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "The Multiset Dimension of Graphs: Extremal Values and King Grids"
+    authors:
+      - "Jaan Allikvere"
+    id: "arXiv:2607.28813"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2607.28813"
+    relationship: "background"
+    note: >-
+      Source of the definitions (following Simanjuntak, Siagian and Vetrík, 2017), of the eight
+      graphs on 11 vertices with mdim = 11, and of Problem prob:all-n ("Does a graph of order n with
+      mdim(G) = n exist for infinitely many n? More strongly, does one exist for every n ≥ 11?"),
+      which these examples address for n = 12, 13, 14. The Lean statements are our own.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete for the three stated orders: for n = 12, 13, 14 an explicit connected graph with
+    mdim G = n is proved, with no sorry and only the standard axioms. The question for infinitely
+    many n is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent working in a local shell with Lean 4, Lake, Mathlib, C++ and Python. Parallel
+        sub-agents screened conjectures and open problems extracted from recent arXiv papers. The
+        graphs were found by simulated annealing (C++) over graphs on n vertices, minimising the
+        number of colliding vertex pairs for V(G) plus the number of m-resolving proper subsets, and
+        re-checked by an independent Python script. In Lean, distances are certified by a potential
+        function, and every proper subset by decide +kernel.
+      cost:
+        wall_time: "about three hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine (8 cores, 64 GB RAM)"
+      prompting_notes: >-
+        The human asked the agent to pursue open problems found by mining recent arXiv papers,
+        starting with those whose answer is easiest to certify in Lean.
+  spend_usd: "subscription-based"
+  notes: >-
+    The Lean code was written by the AI agent under the direction of the responsible maintainer.
+    Correctness rests on the Lean kernel and Comparator; no human has reviewed the proof line by
+    line.
+
+fidelity:
+  divergences: >-
+    Distances are Mathlib's SimpleGraph.dist, and each statement includes connectedness, as the
+    paper only considers connected graphs. The multiset representation of a landmark includes its
+    distance 0 to itself, as in the paper. The multiset dimension is valued in ℕ∞, with ⊤ when no
+    m-resolving set exists, matching the paper's convention mdim(G) = ∞.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The graphs were checked by two independent programs. As a consistency check, the search
+    program gives cost 0 (mdim = n) on all eight graphs of order 11 listed in the paper. No
+    independent human mathematical review has been performed.
+
+alignment:
+  namespace: "MultisetDim"
+  statements:
+    - source: "arXiv:2607.28813, Problem prob:all-n, order 12"
+      lean: "MultisetDim.exists_mdim_eq_card_12"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit connected graph on 12 vertices with mdim = 12."
+    - source: "arXiv:2607.28813, Problem prob:all-n, order 13"
+      lean: "MultisetDim.exists_mdim_eq_card_13"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit connected graph on 13 vertices with mdim = 13."
+    - source: "arXiv:2607.28813, Problem prob:all-n, order 14"
+      lean: "MultisetDim.exists_mdim_eq_card_14"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit connected graph on 14 vertices with mdim = 14."
+
+acknowledgements: >-
+  Mathlib; J. Allikvere for the problem and the data in the paper; Palomar's starter template.

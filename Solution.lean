@@ -1,0 +1,26 @@
+module
+
+public import MultisetDim
+
+@[expose] public section
+
+/-! # Proved solution
+
+The statements of `Challenge.lean`, proved from the explicit graphs in `MultisetDim/Graph*.lean`
+and the subset checks in `MultisetDim/Main*.lean`. -/
+
+namespace MultisetDim
+
+/-- A connected graph on 12 vertices whose multiset dimension is 12. -/
+theorem exists_mdim_eq_card_12 : ∃ G : SimpleGraph (Fin 12), G.Connected ∧ mdim G = 12 :=
+  ⟨Graph12.G, Graph12.connected, Graph12.mdim_eq⟩
+
+/-- A connected graph on 13 vertices whose multiset dimension is 13. -/
+theorem exists_mdim_eq_card_13 : ∃ G : SimpleGraph (Fin 13), G.Connected ∧ mdim G = 13 :=
+  ⟨Graph13.G, Graph13.connected, Graph13.mdim_eq⟩
+
+/-- A connected graph on 14 vertices whose multiset dimension is 14. -/
+theorem exists_mdim_eq_card_14 : ∃ G : SimpleGraph (Fin 14), G.Connected ∧ mdim G = 14 :=
+  ⟨Graph14.G, Graph14.connected, Graph14.mdim_eq⟩
+
+end MultisetDim

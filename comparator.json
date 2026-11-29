@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MultisetDim.exists_mdim_eq_card_12",
+    "MultisetDim.exists_mdim_eq_card_13",
+    "MultisetDim.exists_mdim_eq_card_14"
+  ],
+  "definition_names": [
+    "MultisetDim.mrep",
+    "MultisetDim.IsMResolving",
+    "MultisetDim.mdim"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
