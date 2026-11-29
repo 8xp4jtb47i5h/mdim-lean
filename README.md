@@ -1,4 +1,4 @@
-# Graphs whose multiset dimension equals their order, on 12, 13 and 14 vertices, in Lean 4
+# Graphs whose multiset dimension equals their order, on 12, 13, 14 and 15 vertices, in Lean 4
 
 For a set `W` of vertices (landmarks) of a connected graph `G`, the *multiset representation* of a
 vertex `v` is the multiset of distances from `v` to the vertices of `W`. The set `W` is
@@ -13,26 +13,28 @@ extensions of these eight graphs give no example on 12 vertices, and asks (Probl
 > Does a graph of order `n` with `mdim(G) = n` exist for infinitely many `n`? More strongly, does
 > one exist for every `n ≥ 11`?
 
-This repository gives connected graphs with `mdim(G) = n(G)` for `n = 12, 13, 14`:
+This repository gives connected graphs with `mdim(G) = n(G)` for `n = 12, 13, 14, 15`:
 
 - `MultisetDim.exists_mdim_eq_card_12`
 - `MultisetDim.exists_mdim_eq_card_13`
 - `MultisetDim.exists_mdim_eq_card_14`
+- `MultisetDim.exists_mdim_eq_card_15`
 
 each stating `∃ G : SimpleGraph (Fin n), G.Connected ∧ mdim G = n`. The question for infinitely many
 `n` stays open.
 
 ## The graphs
 
-All three have diameter 3, like the eight graphs of the paper.
+All four have diameter 3, like the eight graphs of the paper.
 
 - `n = 12` (graph6 `KeeP^oQ^?EQG`, 27 edges): 0-1, 0-3, 0-4, 0-5, 0-7, 0-11, 1-3, 1-7, 1-9, 2-6, 2-7, 2-9, 3-4, 3-5, 3-7, 3-8, 3-9, 3-11, 4-6, 4-7, 4-9, 5-6, 5-9, 6-8, 6-10, 7-10, 7-11.
 - `n = 13` (graph6 `LlJOpmcTYRNGQO`, 34 edges): 0-1, 0-3, 0-5, 0-8, 1-2, 1-5, 1-9, 1-10, 1-11, 1-12, 2-3, 2-4, 2-7, 2-8, 2-11, 3-5, 3-6, 3-7, 3-9, 3-11, 4-6, 4-10, 4-11, 4-12, 5-7, 5-8, 5-9, 6-7, 7-9, 7-10, 7-11, 7-12, 8-9, 8-10.
 - `n = 14` (graph6 `MvHemyAs}Wp_TKaC?`, 41 edges): 0-1, 0-2, 0-3, 0-6, 0-7, 0-8, 0-9, 0-10, 0-11, 0-13, 1-3, 1-5, 1-6, 1-7, 1-9, 1-10, 1-12, 2-3, 2-4, 2-5, 3-6, 3-7, 3-9, 3-12, 4-7, 4-10, 4-11, 4-13, 5-6, 5-7, 5-10, 5-11, 5-12, 6-8, 6-9, 7-9, 8-9, 8-12, 9-10, 9-12, 9-13.
+- `n = 15` (graph6 `Nt`EAZfUkA\}?Wq\AtO`, 48 edges): 0-1, 0-2, 0-3, 0-4, 0-6, 0-8, 0-10, 0-11, 0-13, 1-5, 1-6, 1-7, 1-8, 1-9, 1-11, 1-13, 2-3, 2-8, 2-11, 3-9, 3-14, 4-7, 4-9, 4-11, 4-13, 5-7, 5-8, 5-11, 5-14, 6-8, 6-9, 6-11, 6-14, 7-8, 7-10, 7-11, 7-12, 7-13, 8-9, 8-11, 8-12, 8-13, 8-14, 9-11, 9-13, 10-14, 11-13, 12-14.
 
 They were found by simulated annealing over graphs (edge flips), minimising the number of pairs of
 vertices with equal distance multisets towards `V(G)` plus the number of m-resolving proper subsets.
-The search found four graphs on 12 vertices, two on 13 and one on 14. Each was re-checked by an
+The search found four graphs on 12 vertices, two on 13, one on 14 and one on 15. Each was re-checked by an
 independent Python script that tests all `2^n − 2` proper nonempty subsets.
 
 ## The proof
