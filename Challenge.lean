@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Graphs whose multiset dimension equals their order, on 12, 13, 14 and 15 vertices
+# Graphs whose multiset dimension equals their order, on 12, 13, 14, 15 and 16 vertices
 
 J. Allikvere, *The Multiset Dimension of Graphs: Extremal Values and King Grids*, arXiv:2607.28813.
 For a set `W` of vertices (landmarks), the multiset representation of a vertex `v` is the multiset
@@ -16,7 +16,7 @@ graphs with `mdim G = n(G)` on at most 11 vertices are exactly eight graphs on 1
 that none is known on 12 or more vertices, and asks (Problem `prob:all-n`) whether such graphs
 exist for infinitely many `n`, or for every `n ≥ 11`.
 
-Here are connected graphs with `mdim G = n(G)` on 12, 13, 14 and 15 vertices.
+Here are connected graphs with `mdim G = n(G)` on 12, 13, 14, 15 and 16 vertices.
 -/
 
 namespace MultisetDim
@@ -49,6 +49,10 @@ theorem exists_mdim_eq_card_14 : ∃ G : SimpleGraph (Fin 14), G.Connected ∧ m
 
 /-- A connected graph on 15 vertices whose multiset dimension is 15. -/
 theorem exists_mdim_eq_card_15 : ∃ G : SimpleGraph (Fin 15), G.Connected ∧ mdim G = 15 := by
+  sorry
+
+/-- A connected graph on 16 vertices whose multiset dimension is 16. -/
+theorem exists_mdim_eq_card_16 : ∃ G : SimpleGraph (Fin 16), G.Connected ∧ mdim G = 16 := by
   sorry
 
 end MultisetDim
