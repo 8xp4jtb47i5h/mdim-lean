@@ -2,14 +2,14 @@
 version: "v0.4"
 
 project:
-  name: "Graphs whose multiset dimension equals their order, on 12, 13, 14, 15 and 16 vertices"
+  name: "Graphs whose multiset dimension equals their order, on 12, 13, 14, 15, 16 and 17 vertices"
   description: >-
     The multiset dimension mdim(G) of a connected graph is the least size of a set W of vertices
     such that distinct vertices have distinct multisets of distances to W. Allikvere
     (arXiv:2607.28813) finds by exhaustive search that the connected graphs with mdim(G) = n(G) on
     at most 11 vertices are exactly eight graphs on 11 vertices, notes that none is known on 12 or
     more vertices, and asks whether such graphs exist for infinitely many n, or for every n ≥ 11.
-    We give explicit connected graphs with mdim(G) = n(G) on 12, 13, 14, 15 and 16 vertices, certified in
+    We give explicit connected graphs with mdim(G) = n(G) on 12, 13, 14, 15, 16 and 17 vertices, certified in
     Lean by an explicit distance table and a kernel check of every proper subset.
   authors:
     - name: "Alexander Wilms"
@@ -24,7 +24,7 @@ classification:
   msc2020: ["05C12", "05C35", "05C85"]
 
 sources:
-  - title: "Connected graphs of multiset dimension n on n = 12, 13, 14, 15, 16 vertices"
+  - title: "Connected graphs of multiset dimension n on n = 12, 13, 14, 15, 16, 17 vertices"
     authors:
       - "Alexander Wilms"
     type: "original-proof"
@@ -46,7 +46,7 @@ sources:
       Source of the definitions (following Simanjuntak, Siagian and Vetrík, 2017), of the eight
       graphs on 11 vertices with mdim = 11, and of Problem prob:all-n ("Does a graph of order n with
       mdim(G) = n exist for infinitely many n? More strongly, does one exist for every n ≥ 11?"),
-      which these examples address for n = 12, 13, 14, 15, 16. The Lean statements are our own.
+      which these examples address for n = 12, 13, 14, 15, 16, 17. The Lean statements are our own.
     license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
 
@@ -54,7 +54,7 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete for the five stated orders: for n = 12, 13, 14, 15, 16 an explicit connected graph with
+    Complete for the six stated orders: for n = 12, 13, 14, 15, 16, 17 an explicit connected graph with
     mdim G = n is proved, with no sorry and only the standard axioms. The question for infinitely
     many n is not addressed.
   sorry_count: 0
@@ -130,6 +130,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "An explicit connected graph on 16 vertices with mdim = 16."
+    - source: "arXiv:2607.28813, Problem prob:all-n, order 17"
+      lean: "MultisetDim.exists_mdim_eq_card_17"
+      module: "Challenge"
+      status: "proved"
+      note: "An explicit connected graph on 17 vertices with mdim = 17."
 
 acknowledgements: >-
   Mathlib; J. Allikvere for the problem and the data in the paper; Palomar's starter template.
