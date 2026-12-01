@@ -1,0 +1,20 @@
+module
+
+public import MultisetDim.Graph19
+public import MultisetDim.Tree
+
+@[expose] public section
+
+/-! # Distance masks for the decision-tree certificate of the graph on 19 vertices -/
+
+namespace MultisetDim.Graph19
+
+theorem D_lt (x y : Fin 19) : D x y < 4 := by have := D_le x y; omega
+
+/-- Bits `(u * 4 + d) * 19` to `(u * 4 + d) * 19 + 18` of `masks` are the set of `w` with `D u w = d`. -/
+def masks : ℕ := 232131648837431990577458215003291465732935823109793523535692617618947929219031732877413038137128631456622732832538634912757228560729637744648116972632872993359927571526301272168069920451157561716380202145284995357154829058715600573278264614305239067447211390249961639093617803779175876945301073741751749495558075545243007188851627910636808582882665423234822772941561140308481509518316297369175758766699142165510044796383423102977
+
+theorem masks_spec : ∀ u w : Fin 19, ∀ d, d < 4 → (Tree.mk (n := 19) 4 masks u d).testBit w = decide (D u w = d) := by
+  decide +kernel
+
+end MultisetDim.Graph19

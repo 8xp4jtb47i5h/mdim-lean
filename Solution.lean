@@ -7,7 +7,7 @@ public import MultisetDim
 /-! # Proved solution
 
 The statements of `Challenge.lean`, proved from the explicit graphs in `MultisetDim/Graph*.lean`
-and the subset checks in `MultisetDim/Main*.lean`. -/
+and the decision-tree certificates in `MultisetDim/Tree*.lean`. -/
 
 namespace MultisetDim
 
@@ -34,5 +34,13 @@ theorem exists_mdim_eq_card_16 : ∃ G : SimpleGraph (Fin 16), G.Connected ∧ m
 /-- A connected graph on 17 vertices whose multiset dimension is 17. -/
 theorem exists_mdim_eq_card_17 : ∃ G : SimpleGraph (Fin 17), G.Connected ∧ mdim G = 17 :=
   ⟨Graph17.G, Graph17.connected, Graph17.mdim_eq⟩
+
+/-- A connected graph on 18 vertices whose multiset dimension is 18. -/
+theorem exists_mdim_eq_card_18 : ∃ G : SimpleGraph (Fin 18), G.Connected ∧ mdim G = 18 :=
+  ⟨Graph18.G, Graph18.connected, Graph18.mdim_eq⟩
+
+/-- A connected graph on 19 vertices whose multiset dimension is 19. -/
+theorem exists_mdim_eq_card_19 : ∃ G : SimpleGraph (Fin 19), G.Connected ∧ mdim G = 19 :=
+  ⟨Graph19.G, Graph19.connected, Graph19.mdim_eq⟩
 
 end MultisetDim
