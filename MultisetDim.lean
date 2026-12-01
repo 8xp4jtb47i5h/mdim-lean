@@ -20,3 +20,5 @@ public import MultisetDim.Graph18
 public import MultisetDim.Tree18
 public import MultisetDim.Graph19
 public import MultisetDim.Tree19
+public import MultisetDim.Graph20
+public import MultisetDim.Tree20

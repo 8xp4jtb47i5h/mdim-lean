@@ -1,4 +1,4 @@
-# Graphs whose multiset dimension equals their order, on 12 to 19 vertices, in Lean 4
+# Graphs whose multiset dimension equals their order, on 12 to 20 vertices, in Lean 4
 
 For a set `W` of vertices (landmarks) of a connected graph `G`, the *multiset representation* of a
 vertex `v` is the multiset of distances from `v` to the vertices of `W`. The set `W` is
@@ -13,7 +13,7 @@ extensions of these eight graphs give no example on 12 vertices, and asks (Probl
 > Does a graph of order `n` with `mdim(G) = n` exist for infinitely many `n`? More strongly, does
 > one exist for every `n ≥ 11`?
 
-This repository gives connected graphs with `mdim(G) = n(G)` for `n = 12, 13, 14, 15, 16, 17, 18, 19`:
+This repository gives connected graphs with `mdim(G) = n(G)` for `n = 12, 13, 14, 15, 16, 17, 18, 19, 20`:
 
 - `MultisetDim.exists_mdim_eq_card_12`
 - `MultisetDim.exists_mdim_eq_card_13`
@@ -23,13 +23,14 @@ This repository gives connected graphs with `mdim(G) = n(G)` for `n = 12, 13, 14
 - `MultisetDim.exists_mdim_eq_card_17`
 - `MultisetDim.exists_mdim_eq_card_18`
 - `MultisetDim.exists_mdim_eq_card_19`
+- `MultisetDim.exists_mdim_eq_card_20`
 
 each stating `∃ G : SimpleGraph (Fin n), G.Connected ∧ mdim G = n`. The question for infinitely many
 `n` stays open.
 
 ## The graphs
 
-All eight have diameter 3, like the eight graphs of the paper.
+All nine have diameter 3, like the eight graphs of the paper.
 
 - `n = 12` (graph6 `KeeP^oQ^?EQG`, 27 edges): 0-1, 0-3, 0-4, 0-5, 0-7, 0-11, 1-3, 1-7, 1-9, 2-6, 2-7, 2-9, 3-4, 3-5, 3-7, 3-8, 3-9, 3-11, 4-6, 4-7, 4-9, 5-6, 5-9, 6-8, 6-10, 7-10, 7-11.
 - `n = 13` (graph6 `LlJOpmcTYRNGQO`, 34 edges): 0-1, 0-3, 0-5, 0-8, 1-2, 1-5, 1-9, 1-10, 1-11, 1-12, 2-3, 2-4, 2-7, 2-8, 2-11, 3-5, 3-6, 3-7, 3-9, 3-11, 4-6, 4-10, 4-11, 4-12, 5-7, 5-8, 5-9, 6-7, 7-9, 7-10, 7-11, 7-12, 8-9, 8-10.
@@ -39,10 +40,11 @@ All eight have diameter 3, like the eight graphs of the paper.
 - `n = 17` (graph6 `PEgSfcoP]qqgbrbve?sMaGCc`, 58 edges): 0-3, 0-4, 0-6, 0-7, 0-10, 0-11, 0-12, 0-13, 0-15, 1-3, 1-7, 1-9, 1-10, 2-4, 2-7, 2-8, 2-14, 2-16, 3-5, 3-6, 3-7, 3-8, 3-10, 3-11, 3-14, 4-10, 4-12, 4-13, 5-9, 5-11, 5-12, 5-13, 5-15, 6-7, 6-12, 6-13, 6-15, 7-9, 7-10, 7-11, 7-12, 7-13, 7-15, 8-9, 9-10, 9-13, 9-15, 9-16, 10-12, 10-13, 11-12, 11-13, 11-14, 12-13, 12-14, 12-16, 13-15, 15-16.
 - `n = 18` (graph6 `QUG[d@KhMhCGoPuuGH]DZsQRDHW`, 63 edges): 0-2, 0-3, 0-6, 0-7, 0-9, 0-10, 0-12, 0-13, 0-15, 0-16, 0-17, 1-3, 1-8, 1-10, 1-12, 1-13, 1-14, 1-15, 1-16, 1-17, 2-4, 2-7, 2-9, 2-11, 3-5, 3-6, 3-10, 3-13, 3-16, 4-5, 4-8, 4-13, 5-8, 5-9, 5-10, 5-17, 6-13, 6-15, 7-11, 7-12, 7-13, 7-14, 7-16, 7-17, 8-9, 8-10, 8-15, 9-13, 10-13, 10-14, 10-15, 10-16, 10-17, 11-12, 11-15, 12-14, 13-14, 13-15, 13-16, 13-17, 14-15, 15-17, 16-17.
 - `n = 19` (graph6 `RAu_^tW]oHAAOK_C\MeoPSKa?E_^~o`, 68 edges): 0-4, 0-5, 0-7, 0-13, 0-14, 0-15, 0-17, 1-3, 1-4, 1-7, 1-8, 1-9, 1-12, 1-14, 1-15, 1-16, 2-5, 2-7, 2-9, 2-14, 3-4, 3-7, 3-8, 3-9, 3-11, 3-15, 3-16, 4-6, 4-7, 4-8, 4-9, 4-14, 4-15, 4-18, 5-6, 5-10, 5-18, 6-7, 6-9, 6-18, 7-9, 7-14, 7-18, 8-10, 8-12, 8-14, 8-16, 8-18, 9-11, 9-12, 9-13, 9-14, 9-16, 9-18, 10-15, 10-18, 11-14, 11-17, 11-18, 12-16, 12-17, 12-18, 13-18, 14-15, 14-17, 14-18, 15-18, 16-18.
+- `n = 20` (graph6 `SAu_^tW]oHAAOK_C\MaoPSKa?E_^~oR`s`, 75 edges): 0-4, 0-5, 0-7, 0-13, 0-14, 0-17, 1-3, 1-4, 1-7, 1-8, 1-9, 1-12, 1-14, 1-15, 1-16, 2-5, 2-7, 2-9, 2-14, 3-4, 3-7, 3-8, 3-9, 3-11, 3-15, 3-16, 4-6, 4-7, 4-8, 4-9, 4-14, 4-15, 4-18, 4-19, 5-6, 5-10, 5-18, 6-7, 6-9, 6-18, 7-9, 7-14, 7-18, 7-19, 8-10, 8-12, 8-14, 8-16, 8-18, 8-19, 9-11, 9-12, 9-13, 9-14, 9-16, 9-18, 9-19, 10-15, 10-18, 11-14, 11-17, 11-18, 12-16, 12-17, 12-18, 13-18, 14-15, 14-17, 14-18, 14-19, 15-18, 15-19, 16-18, 16-19, 18-19.
 
 They were found by simulated annealing over graphs (edge flips), minimising the number of pairs of
 vertices with equal distance multisets towards `V(G)` plus the number of m-resolving proper subsets.
-The search found four graphs on 12 vertices, two on 13, one on 14 and one on 15. The graphs on 16 to 19 vertices were found by a GPU version of the same annealer (`mdim-search/gpu/mdim.hip` and, with 5-bit distance counts, `mdim17.hip` for n = 17, `mdim18w.hip` for n = 18 and `mdim19w.hip` for n = 19, in the search directory). Each was re-checked by an
+The search found four graphs on 12 vertices, two on 13, one on 14 and one on 15. The graphs on 16 to 19 vertices were found by a GPU version of the same annealer (`mdim-search/gpu/mdim.hip` and, with 5-bit distance counts, `mdim17.hip` for n = 17, `mdim18w.hip` for n = 18 and `mdim19w.hip` for n = 19, in the search directory). The graph on 20 vertices is a one-vertex extension of the one on 19, with one edge of the old graph toggled (`mdim-search/extend.cpp`, which tries every neighbourhood of the new vertex and every single edge toggle; it found three such graphs on 20 vertices and none on 21). Each was re-checked by an
 independent Python script that tests all `2^n − 2` proper nonempty subsets.
 
 ## The proof
@@ -62,7 +64,7 @@ independent Python script that tests all `2^n − 2` proper nonempty subsets.
   (the distance classes are packed into one number, checked against the table by `decide`).
 - `MultisetDim/Tree<n>.lean` (with `Tree<n>Defs` and `Tree<n>Part*`): the certificate for the graph
   on `n` vertices, generated by `gentree.py` (504 leaves for n = 12, up to 34133 for n = 18 and
-  22153 for n = 19, instead of `2^n` subsets), checked by `decide +kernel` in subtrees below depth 7
+  22153 for n = 19 and 32439 for n = 20, instead of `2^n` subsets), checked by `decide +kernel` in subtrees below depth 7
   and glued with `Tree.good_node'`. With `V(G)` m-resolving (`decide`), `mdim G = n`.
 
 ## Repository map
