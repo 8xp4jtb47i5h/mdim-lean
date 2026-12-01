@@ -10,7 +10,11 @@
     "MultisetDim.exists_mdim_eq_card_17",
     "MultisetDim.exists_mdim_eq_card_18",
     "MultisetDim.exists_mdim_eq_card_19",
-    "MultisetDim.exists_mdim_eq_card_20"
+    "MultisetDim.exists_mdim_eq_card_20",
+    "MultisetDim.exists_mdim_eq_card_21",
+    "MultisetDim.exists_mdim_eq_card_22",
+    "MultisetDim.exists_mdim_eq_card_23",
+    "MultisetDim.exists_mdim_eq_card_24"
   ],
   "definition_names": [
     "MultisetDim.mrep",

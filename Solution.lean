@@ -47,4 +47,20 @@ theorem exists_mdim_eq_card_19 : ∃ G : SimpleGraph (Fin 19), G.Connected ∧ m
 theorem exists_mdim_eq_card_20 : ∃ G : SimpleGraph (Fin 20), G.Connected ∧ mdim G = 20 :=
   ⟨Graph20.G, Graph20.connected, Graph20.mdim_eq⟩
 
+/-- A connected graph on 21 vertices whose multiset dimension is 21. -/
+theorem exists_mdim_eq_card_21 : ∃ G : SimpleGraph (Fin 21), G.Connected ∧ mdim G = 21 :=
+  ⟨Graph21.G, Graph21.connected, Graph21.mdim_eq⟩
+
+/-- A connected graph on 22 vertices whose multiset dimension is 22. -/
+theorem exists_mdim_eq_card_22 : ∃ G : SimpleGraph (Fin 22), G.Connected ∧ mdim G = 22 :=
+  ⟨Graph22.G, Graph22.connected, Graph22.mdim_eq⟩
+
+/-- A connected graph on 23 vertices whose multiset dimension is 23. -/
+theorem exists_mdim_eq_card_23 : ∃ G : SimpleGraph (Fin 23), G.Connected ∧ mdim G = 23 :=
+  ⟨Graph23.G, Graph23.connected, Graph23.mdim_eq⟩
+
+/-- A connected graph on 24 vertices whose multiset dimension is 24. -/
+theorem exists_mdim_eq_card_24 : ∃ G : SimpleGraph (Fin 24), G.Connected ∧ mdim G = 24 :=
+  ⟨Graph24.G, Graph24.connected, Graph24.mdim_eq⟩
+
 end MultisetDim

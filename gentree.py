@@ -102,6 +102,7 @@ public import MultisetDim.Tree{n}Defs
 /-! # Subtrees {p*per} to {min(len(subs), (p+1)*per) - 1} of the decision-tree certificate for the graph on {n} vertices -/
 
 set_option linter.unusedSectionVars false
+set_option maxRecDepth 100000
 
 namespace MultisetDim.Graph{n}
 """]

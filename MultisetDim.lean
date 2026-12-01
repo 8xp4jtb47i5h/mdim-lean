@@ -22,3 +22,11 @@ public import MultisetDim.Graph19
 public import MultisetDim.Tree19
 public import MultisetDim.Graph20
 public import MultisetDim.Tree20
+public import MultisetDim.Graph21
+public import MultisetDim.Tree21
+public import MultisetDim.Graph22
+public import MultisetDim.Tree22
+public import MultisetDim.Graph23
+public import MultisetDim.Tree23
+public import MultisetDim.Graph24
+public import MultisetDim.Tree24
